@@ -1,0 +1,4 @@
+#source $env(HOME)/.ciel/sky130A/libs.tech/xschem/xschemrc
+source $env(HOME)/.ciel/sky130A/libs.tech/xschem/xschemrc
+#source $PDK_ROOT/$PDK/libs.tech/xschem/xschemrc
+
