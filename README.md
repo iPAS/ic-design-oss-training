@@ -3,8 +3,8 @@
 Workspace for the TMEC/NSTDA course *Analog IC Design using Open-Source Tools*
 (instructor: Wittawat Yamwong -- https://github.com/wityam/aicoss).
 
-The course ships its toolchain as `wityam-aicoss/eda.tar.xz`, which
-`bootstrap.sh` untars into `/usr/local` of a **WSL Ubuntu 26.04** image.  That
+The course ships its toolchain as `eda.tar.xz` (kept here in
+`training/wittawat/`, git-ignored), which its `bootstrap.sh` untars into `/usr/local` of a **WSL Ubuntu 26.04** image.  That
 is not usable on this machine -- it runs Ubuntu 24.04 natively, and the tarball
 carries `lib/python3.14/dist-packages` and installs system-wide.  So the tools
 are **built from source into `tools/root`**, and nothing is installed into the
@@ -24,11 +24,14 @@ PDK: **GlobalFoundries GF180MCU** (`gf180mcuC`), the one the course uses.
 **SkyWater SKY130** (`sky130A`) is installed alongside it as an alternative --
 see [Switching PDK](#switching-pdk). Both come from `ciel`.
 
+For what is here and why it is arranged this way, see
+[`docs/project-overview.md`](docs/project-overview.md).
+
 ---
 
 ## Install
 
-Four steps, from a clean checkout.  Only the first touches the system.
+Five steps, from a clean checkout.  Only the first touches the system.
 
 ### 1. Build dependencies (the only `sudo` in this document)
 
@@ -76,7 +79,8 @@ It installs both families into `$PDK_ROOT`: `gf180mcuA`..`gf180mcuD` and
 Sources are cloned into `tools/src/`, installs land in `tools/root/usr/`; both
 are gitignored.  KLayout is the exception -- it is not compiled.  The official
 Ubuntu-24 `.deb` is unpacked with `dpkg-deb -x`, which needs no root and saves a
-multi-hour Qt build.
+multi-hour Qt build.  `build.sh` downloads the `.deb` into `tools/src/` itself;
+`tools/download_klayout.sh` is only an optional manual fetch.
 
 ### 5. ngspice's init file
 
@@ -85,7 +89,7 @@ Lives outside the project, in whichever directory you simulate from
 
 ```bash
 mkdir -p ~/.xschem/simulations
-cp xschem-sim.spiceinit ~/.xschem/simulations/.spiceinit
+cp tools/xschem-sim.spiceinit ~/.xschem/simulations/.spiceinit
 ```
 
 Without it ngspice rejects the PDK's models -- `ngbehavior=hsa` is what makes
@@ -125,7 +129,7 @@ The launchers source `tools/env.sh`, change into `designs/`, and hand the tool i
 rc file from `bin/` (`xschem --rcfile=bin/xschemrc`, `magic -rcfile bin/magicrc`).
 Those rc files are what point both tools at the PDK.
 
-`designs/` is your work space -- schematics, symbols, layouts. Everything in it
+`designs/` holds your project files -- schematics, testbenches, symbols, layouts. Everything in it
 is git-ignored (only `designs/.gitkeep` is tracked, so the directory exists in a
 fresh clone). Scripts and rc files belong in `bin/`. Starting `xschem` or `magic` directly, without the launcher, skips
 the rc file and the PDK is not loaded.

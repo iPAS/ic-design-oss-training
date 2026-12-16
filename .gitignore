@@ -22,3 +22,6 @@
 *.raw
 *.out
 xschem.log
+
+# Python bytecode
+__pycache__/
