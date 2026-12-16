@@ -2,6 +2,9 @@
 /tools/root/
 /tools/src/
 
+# Settings for one machine only, read by tools/env.sh.
+/tools/env.local.sh
+
 # Python environment (ciel and friends); recreate with pip.
 /venv/
 

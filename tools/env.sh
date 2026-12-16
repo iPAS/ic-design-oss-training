@@ -21,6 +21,9 @@ export MANPATH="${EDA_ROOT}/usr/share/man:${MANPATH}"
 # Set it explicitly so it can never fall back to the hardcoded /usr/local default.
 export CAD_ROOT="${EDA_ROOT}/usr/lib"
 
+# Where the PDKs live: ciel's own default.  If yours are elsewhere, do not edit
+# this line -- put the override in tools/env.local.sh (git-ignored), e.g.
+#     export PDK_ROOT=/data/pdk
 export PDK_ROOT="${HOME}/.ciel"
 #export PDK="sky130A"
 export PDK="gf180mcuC"
@@ -28,6 +31,11 @@ export PDK="gf180mcuC"
 # ciel and the other python helpers live in the project venv.  This is the ONE
 # definition of where it lives; tools/venv_install.sh reads it back from here.
 export VENV="${_PROJ_DIR}/venv"
+
+# Settings for this machine only (PDK_ROOT, PDK, ...); never committed.
+if [[ -f "${_TOOLS_DIR}/env.local.sh" ]]; then
+    source "${_TOOLS_DIR}/env.local.sh"
+fi
 
 if [[ -f "${VENV}/bin/activate" ]]; then
     source "${VENV}/bin/activate"
@@ -37,7 +45,7 @@ fi
 
 if [[ ! -d "${PDK_ROOT}/${PDK}" ]]; then
     echo "WARNING: PDK not found at ${PDK_ROOT}/${PDK}" >&2
-    echo "         Is the disk holding PDK_ROOT mounted?  xschem and magic will start" >&2
+    echo "         Is PDK_ROOT right (tools/env.local.sh), and its disk mounted?  xschem and magic will start" >&2
     echo "         but show no PDK libraries." >&2
 fi
 

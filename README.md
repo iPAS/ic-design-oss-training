@@ -27,6 +27,11 @@ see [Switching PDK](#switching-pdk). Both come from `ciel`.
 For what is here and why it is arranged this way, see
 [`docs/project-overview.md`](docs/project-overview.md).
 
+**The course material is not included.**  Slides, recordings and the
+instructor's files belong to the course and are not ours to redistribute; put
+your copy in `training/` (git-ignored).  The instructor's public repository is
+https://github.com/wityam/aicoss.
+
 ---
 
 ## Install
@@ -56,8 +61,15 @@ Creates the virtualenv at `$VENV` and installs `tools/requirements.txt`
 
 ### 3. The PDK
 
-Skip this if you already have one; point `PDK_ROOT` at it in `tools/env.sh`
-instead.  Otherwise, several GB of download:
+`PDK_ROOT` defaults to `~/.ciel`, ciel's own default.  If you already have the
+PDKs elsewhere, skip the download and point `PDK_ROOT` at them in
+`tools/env.local.sh`, which `tools/env.sh` reads last and git ignores:
+
+```bash
+echo 'export PDK_ROOT=/path/to/your/pdks' > tools/env.local.sh
+```
+
+Otherwise, several GB of download:
 
 ```bash
 source tools/env.sh
@@ -184,8 +196,8 @@ Three things that are easy to get wrong:
 - **The tree is not relocatable.** Absolute prefixes are compiled into the
   binaries (xschem's sharedir, magic's `CAD_ROOT`, ngspice's `spinit` and
   code-model directory). Move the project and you must rebuild.
-- **The PDK is on a separate volume.** If the disk holding `$PDK_ROOT` is not mounted,
-  `env.sh` warns, and the tools start with no libraries rather than failing.
+- **The PDK is not found.** If `PDK_ROOT` is wrong (set it in `tools/env.local.sh`)
+  or its disk is not mounted, `env.sh` warns, and the tools start with no libraries rather than failing.
 
 ---
 
